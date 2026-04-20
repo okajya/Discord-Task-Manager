@@ -1,0 +1,52 @@
+# Notification message templates
+# Placeholders: {title}, {due_str}, {offset_label}, {source_url}, {guild}, {channel}, {author}
+
+due_soon:
+  template: |
+    ⚠️ 期限まで{offset_label}: **{title}**
+    └ 期限: {due_str}
+  with_source: |
+    ⚠️ 期限まで{offset_label}: **{title}**
+    └ 元メッセージ: {source_url}
+    └ サーバー: {guild} / #{channel}
+    └ 依頼者: {author}
+
+overdue:
+  template: |
+    🚨 期限超過: **{title}**
+    └ 期限: {due_str}
+  with_source: |
+    🚨 期限超過: **{title}**
+    └ 期限: {due_str}
+    └ 元メッセージ: {source_url}
+
+daily_summary:
+  header: "📅 **おはようございます！本日のタスクサマリーです。**"
+  sections:
+    overdue:
+      header: "🚨 **期限超過**"
+      item: "  • **#{id}** {title} ({due_str})"
+    today_due:
+      header: "📌 **本日期限**"
+      item: "  • **#{id}** {title} ({due_str})"
+    high_priority:
+      header: "🔴 **高優先度（未完了）**"
+      item: "  • **#{id}** {title} ({due_str})"
+    no_deadline:
+      header: "📂 **期限なし**"
+      item: "  • **#{id}** {title}"
+      overflow: "  ...他 {count} 件"
+  empty: "本日のタスクはありません。お疲れ様です！🎉"
+
+snooze_confirmed: "😴 タスク **#{id}** を {until_str} までスヌーズしました。"
+complete_confirmed: "✅ タスク **#{id} {title}** を完了しました！"
+reopen_confirmed: "↩️ タスク **#{id}** を未完了に戻しました。"
+
+offset_labels:
+  3d: "3日前"
+  2d: "2日前"
+  1d: "1日前"
+  3h: "3時間前"
+  1h: "1時間前"
+  30m: "30分前"
+  15m: "15分前"

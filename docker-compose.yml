@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  api:
+    build: ./api
+    container_name: dtm-api
+    restart: unless-stopped
+    volumes:
+      - db_data:/data
+    env_file: .env
+    environment:
+      - DB_PATH=/data/tasks.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  discord:
+    build: ./discord_bot
+    container_name: dtm-discord
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      api:
+        condition: service_healthy
+
+  scheduler:
+    build: ./scheduler
+    container_name: dtm-scheduler
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db_data:
